@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+        <div class="anime-mascot" role="img" aria-label="A cheerful study cat">
+            <span class="mascot-message" id="mascotMessage" aria-live="polite">
+  Ready to bloom?
+</span>
+  <span class="mascot-face">🐱</span>
+  <span class="mascot-sparkle sparkle-one" aria-hidden="true">✦</span>
+  <span class="mascot-sparkle sparkle-two" aria-hidden="true">✧</span>
+</div>
+      <div class="heart-box" aria-hidden="true"><span class="heart"></span></div>
+      <div>
+        <h1>Study Bloom</h1>
+        <p>Plan your tasks. Focus. Repeat.</p>
+      </div>
+      <p class="daily-motivation" id="dailyMotivation"></p>
+    </header>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card timer-card" id="timerCard" data-mode="focus" aria-labelledby="timer-title">
+          <h2 id="timer-title">Focus timer</h2>
+
+          <div class="modes" role="group" aria-label="Timer mode">
+            <button class="mode" type="button" data-mode="focus" aria-pressed="true">Focus</button>
+            <button class="mode" type="button" data-mode="short" aria-pressed="false">Short break</button>
+            <button class="mode" type="button" data-mode="long" aria-pressed="false">Long break</button>
+          </div>
+
+          <div class="dial">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="dial-text">
+              <div class="time" id="time" role="timer">25:00</div>
+              <span class="mode-label" id="modeLabel">Time to focus</span>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="btn" id="start" type="button">Start</button>
+            <button class="btn btn-small" id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="option">
+            <label for="focusTask">Focusing on</label>
+            <select id="focusTask">
+              <option value="">Nothing in particular</option>
+            </select>
+          </div>
+
+          <div class="option">
+            <label for="focusLen">Focus length</label>
+            <select id="focusLen">
+              <option value="15">15 minutes</option>
+              <option value="25" selected>25 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="50">50 minutes</option>
+            </select>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Sessions today</dt><dd id="sessions">0</dd></div>
+            <div><dt>Minutes today</dt><dd id="minutes">0</dd></div>
+            <div><dt>Day streak</dt><dd id="streak">0</dd></div>
+          </dl>
+          <div class="daily-goal">
+        <div class="music-player">
+  <label for="musicScene">Study soundscape</label>
+  <div class="music-controls">
+    <select id="musicScene">
+      <option value="ocean">Soft ocean</option>
+      <option value="dreamy">Dreamy pads</option>
+      <option value="garden">Night garden</option>
+    </select>
+    <button class="btn btn-small" id="musicToggle" type="button" aria-pressed="false">
+      Play
+    </button>
+  </div>
+  <p id="musicStatus">Music is off</p>
+</div>    
+  <div class="goal-heading">
+    <strong>Daily study goal</strong>
+    <label for="goalMinutes">
+      <span class="sr-only">Choose daily study goal</span>
+      <select id="goalMinutes">
+        <option value="60">1 hour</option>
+        <option value="90">1.5 hours</option>
+        <option value="120" selected>2 hours</option>
+        <option value="180">3 hours</option>
+        <option value="240">4 hours</option>
+      </select>
+    </label>
+  </div>
+  <div
+    class="goal-track"
+    id="goalBar"
+    role="progressbar"
+    aria-label="Daily study goal progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+  >
+    <span id="goalFill"></span>
+  </div>
+  <p id="goalText">0 of 120 minutes focused today</p>
+</div>
+        </section>
+
+        <section class="card" aria-labelledby="week-title">
+          <h2 id="week-title">Last 7 days</h2>
+          <ul class="week" id="week"></ul>
+          <p class="week-total" id="weekTotal"></p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" aria-labelledby="exams-title">
+          <h2 id="exams-title">Exams</h2>
+
+          <form class="task-form exam-form" id="examForm">
+            <label class="sr-only" for="examName">Exam name</label>
+            <input id="examName" class="span2" type="text" placeholder="Exam name, e.g. Biology final" maxlength="60" required>
+            <label class="sr-only" for="examDate">Exam date</label>
+            <input id="examDate" type="date" required>
+            <button class="btn" type="submit">Add exam</button>
+          </form>
+
+          <ul class="exams" id="exams"></ul>
+          <p class="empty" id="examsEmpty">Add your exam dates to see a countdown.</p>
+        </section>
+
+        <section class="card" aria-labelledby="tasks-title">
+          <h2 id="tasks-title">Tasks</h2>
+
+          <form class="task-form" id="taskForm">
+            <label class="sr-only" for="taskText">Task</label>
+            <input id="taskText" class="span2" type="text" placeholder="What do you need to study?" maxlength="120" required>
+            <label class="sr-only" for="taskSubject">Subject</label>
+            <input id="taskSubject" type="text" placeholder="Subject (optional)" maxlength="30">
+            <label class="sr-only" for="taskDue">Due date</label>
+            <input id="taskDue" type="date">
+            <button class="btn span2" type="submit">Add task</button>
+          </form>
+
+          <div class="progress">
+            <div class="progress-top">
+              <span id="progressText">No tasks yet</span>
+              <button class="btn btn-small" id="clearDone" type="button" disabled>Clear done</button>
+            </div>
+            <div class="bar" id="bar" role="progressbar" aria-labelledby="progressText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="barFill"></span>
+            </div>
+          </div>
+
+          <ul class="tasks" id="tasks"></ul>
+          <p class="empty" id="tasksEmpty">Add your first task above. Small tasks are easier to finish.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="sr-only" id="status" role="status"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
